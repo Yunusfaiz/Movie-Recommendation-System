@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch — Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #020408;
+            --accent: #00f5ff;
+            --accent2: #ff00aa;
+            --accent3: #7b2fff;
+            --text: #e8eaf0;
+            --muted: #4a5568;
+            --glass: rgba(255, 255, 255, 0.04);
+            --border: rgba(0, 245, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'Syne', sans-serif;
+            color: var(--text);
+            padding: 3rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 60% at 20% 50%, rgba(123, 47, 255, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 80% 20%, rgba(0, 245, 255, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 50% at 60% 80%, rgba(255, 0, 170, 0.06) 0%, transparent 60%);
+            animation: bgShift 12s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes bgShift {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 245, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.025) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            animation: fadeUp 0.5s ease forwards;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: 0.08em;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.78rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-family: 'Orbitron', monospace;
+            transition: all 0.3s ease;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 245, 255, 0.08);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.1);
+            transform: translateX(-3px);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-family: 'Orbitron', monospace;
+            margin-bottom: 0.6rem;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .section-title {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 600;
+            margin-bottom: 2.5rem;
+            color: var(--text);
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .movie-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            cursor: pointer;
+            animation: fadeUp 0.5s ease forwards;
+            opacity: 0;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .movie-card:nth-child(1) { animation-delay: 0.1s; }
+        .movie-card:nth-child(2) { animation-delay: 0.2s; }
+        .movie-card:nth-child(3) { animation-delay: 0.3s; }
+        .movie-card:nth-child(4) { animation-delay: 0.4s; }
+        .movie-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .movie-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 245, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 245, 255, 0.1);
+        }
+
+        .movie-card:hover .card-glow {
+            opacity: 1;
+        }
+
+        .card-glow {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,245,255,0.04), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .poster-wrap {
+            width: 100%;
+            aspect-ratio: 2/3;
+            overflow: hidden;
+            background: rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .poster-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .movie-card:hover .poster-wrap img {
+            transform: scale(1.05);
+        }
+
+        .poster-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(123,47,255,0.2), rgba(0,245,255,0.05));
+            gap: 0.5rem;
+        }
+
+        .poster-placeholder .icon {
+            font-size: 2.5rem;
+            opacity: 0.4;
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, var(--accent3), var(--accent));
+            color: var(--bg);
+            font-family: 'Orbitron', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            z-index: 2;
+        }
+
+        .card-body {
+            padding: 0.9rem 1rem;
+        }
+
+        .movie-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--text);
+            text-transform: capitalize;
+            letter-spacing: 0.02em;
+        }
+
+        .try-again {
+            margin-top: 3rem;
+            text-align: center;
+            animation: fadeUp 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .try-again a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            background: linear-gradient(135deg, var(--accent3), var(--accent));
+            border-radius: 10px;
+            color: var(--bg);
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .try-again a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 245, 255, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .loading-bar {
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent3), var(--accent), var(--accent2));
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            animation: loadBar 1s ease forwards;
+            transform-origin: left;
+        }
+
+        @keyframes loadBar {
+            from { transform: scaleX(0); opacity: 0; }
+            to { transform: scaleX(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <header>
+        <a href="/" class="logo">CINEMATCH</a>
+        <a href="/" class="back-btn">← New Search</a>
+    </header>
+
+    <div class="loading-bar"></div>
+
+    <p class="section-label">// Results Loaded</p>
+    <h2 class="section-title">Movies Similar to <span id="searched-title">Your Selection</span></h2>
+
+    <div class="movies-grid" id="movies-grid">
+        {% for movie in similar_movies %}
+        <div class="movie-card" data-title="{{ movie }}">
+            <div class="card-glow"></div>
+            <div class="poster-wrap">
+                <span class="rank-badge">0{{ loop.index }}</span>
+                <img 
+                    src="" 
+                    alt="{{ movie }} poster"
+                    class="poster-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <div class="poster-placeholder">
+                    <span class="icon">🎬</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <p class="movie-title">{{ movie }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="try-again">
+        <a href="/">⟳ &nbsp;Search Again</a>
+    </div>
+</div>
+
+<script>
+    // TMDB API - replace with your own free key from themoviedb.org
+    const TMDB_API_KEY = 'YOUR_TMDB_API_KEY';
+    const TMDB_BASE = 'https://api.themoviedb.org/3';
+    const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
+
+    async function fetchPoster(title, imgElement) {
+        try {
+            const res = await fetch(`${TMDB_BASE}/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}`);
+            console.log("Fetching poster for:", title);
+            const data = await res.json();
+            if (data.results && data.results.length > 0 && data.results[0].poster_path) {
+                imgElement.src = IMG_BASE + data.results[0].poster_path;
+                imgElement.style.display = 'block';
+                imgElement.nextElementSibling.style.display = 'none';
+            } else {
+                imgElement.dispatchEvent(new Event('error'));
+            }
+        } catch {
+            imgElement.dispatchEvent(new Event('error'));
+        }
+    }
+
+    document.querySelectorAll('.movie-card').forEach(card => {
+        const title = card.dataset.title;
+        const img = card.querySelector('.poster-img');
+        if (TMDB_API_KEY == 'YOUR_TMDB_API_KEY') {
+            fetchPoster(title, img);
+        } else {
+            img.dispatchEvent(new Event('error'));
+        }
+    });
+</script>
+
+</body>
+</html>
