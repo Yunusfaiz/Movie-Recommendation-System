@@ -25,5 +25,5 @@ The Movie Recommendation System is implemented on the TMDB 5000 movie dataset [T
 
 
 ### SOCIALS
-- LinkedIn:[Yunus Faiz](www.linkedin.com/in/yunus-faiz)
+- LinkedIn:[Yunus Faiz](https://www.linkedin.com/in/yunus-faiz)
 - Medium: [Abri Yunus](https://medium.com/@abriyunus60)
